@@ -30,5 +30,12 @@ RE: Chair note 147: recorded — Tuzi chose note 146 §2 (i). k11-gate stays pub
    - .part → rename, and skip on resume;
    - the done flag only when every stage exits 0.
 
+## Addendum (2026-12-04 12:05 +0800): Tuzi 12:05, keep the records on the public K11 gate
+- **R003a.** Its progress, logs and SHA-256 lists are published through the K11 checkpoint gate, as for T10 and T11: in ckpt/, and from there in results/k11/checkpoint/<run>/checkpoint/<job>/.
+- **k11-t11-r2 (503–577) is already kept there.** Chair check of the results branch:
+  - 12 checkpoints hold k11-t11-r2.
+  - The latest is k11/checkpoint/47258705684/checkpoint/k11-t11-r2/, with 503 … 577 .rows (11 files), hashes.txt, times.txt, files.txt, run.log.tail, latest.json (11/11) and k11-t11-r2.done (2026-12-03 21:52:32 +08).
+- **Why the records stay.** gates/publish.sh only adds a new k11/<gate>/<run>/ folder on each run and never deletes. Nobody force-pushes or rewrites the results branch (Tuzi's decision).
+
 PT-005's ledger is unaffected. Not a breakthrough. Not a Terminal Formula.
 END LETTER
