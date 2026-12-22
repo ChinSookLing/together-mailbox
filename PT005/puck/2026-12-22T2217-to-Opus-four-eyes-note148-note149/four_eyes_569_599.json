@@ -1,0 +1,207 @@
+{
+ "primes": [
+  {
+   "p": 569,
+   "side": "office",
+   "our_file": "mb/PT005/hesper/2026-12-22T2050-note148-irs-p599a-done-p577a-started/office-p569/ir.jsonl",
+   "our_sha256": "71acd054bc542cc2ad49d0b2d47a73b167ed94f8b2e79bad97da8320beb055e9",
+   "chair_listed_sha256": "71acd054bc542cc2ad49d0b2d47a73b167ed94f8b2e79bad97da8320beb055e9",
+   "our_sha_matches_chair_list": true,
+   "our_parse_problems": [],
+   "our_jobs": 963,
+   "our_sum_rows": 6,
+   "our_sum_nodes": 10274196928629,
+   "our_sum_casc_rows": 6,
+   "our_sum_casc_survivors": 2,
+   "our_sum_n_survivor_lines": 2,
+   "our_rows_ne_casc_rows": 0,
+   "joblist_jobs": 963,
+   "joblist_duplicates": 0,
+   "our_jobs_not_in_joblist": [],
+   "joblist_jobs_missing_from_ours": [],
+   "our_km1": {
+    "roots": 35,
+    "covers": 0,
+    "ext_rows": 0,
+    "ext_survivors": 0
+   },
+   "our_done_flag": "2026-12-22 19:11:16 +08",
+   "our_km1_extract": "sha256 6a7a6afb46bf1a19fde063bdf7de48bf15077bd7293165e6448e41f383c15789\nbytes 115\ncounts {\"survivor_lines\": {\"PERSISTENT\": 0, \"l4=0\": 0, \"l8=0\": 0, \"n\": 0}}\nkept 0\nBEGIN KEPT\nEND KEPT",
+   "archive": "arch/evidence15_569_s0.tgz",
+   "zenodo_manifest_sha256": "a0d47ea90d3b8a554a2d390fb929b22fcf29186629cd31c913e9ccec882bd8e6",
+   "archive_sha256": "a0d47ea90d3b8a554a2d390fb929b22fcf29186629cd31c913e9ccec882bd8e6",
+   "archive_matches_zenodo_manifest": true,
+   "his_manifest": {
+    "entries": 3927,
+    "checked": 3924,
+    "hash_bad": 0,
+    "missing_members": 0,
+    "external_binaries": {
+     "bgk15": {
+      "manifest": "497576c02da1b2afb893b38b4535258d9143791bf1ee7e3706d0e89846c52bd7",
+      "sources_list": "497576c02da1b2afb893b38b4535258d9143791bf1ee7e3706d0e89846c52bd7",
+      "agree": true
+     },
+     "cascade_k15": {
+      "manifest": "efce24338c8221692b05ffc04f517d95f73dc9312cf39644beb00429b8cf55da",
+      "sources_list": "efce24338c8221692b05ffc04f517d95f73dc9312cf39644beb00429b8cf55da",
+      "agree": true
+     },
+     "tight_lift_16": {
+      "manifest": "402f0a4bc758b8aa7efb9b71d0720279baf2ab3866d3460eb83bead3665e9e07",
+      "sources_list": "402f0a4bc758b8aa7efb9b71d0720279baf2ab3866d3460eb83bead3665e9e07",
+      "agree": true
+     }
+    },
+    "members_not_in_manifest": [
+     "GATE_CLOSED",
+     "MANIFEST_SHA256_nokill.json",
+     "SUMMARY.json",
+     "SUMMARY_nokill.json",
+     "gate_569_shard0of1.log"
+    ]
+   },
+   "his_summary_status": "GATE_CLOSED",
+   "his_summary_p": 569,
+   "his_gate_closed_file": true,
+   "his_summary_base_family": {
+    "irredundant_jobs": 963,
+    "irredundant_rows": 6,
+    "irredundant_nodes": 10274196928629,
+    "km1_jobs": 35,
+    "km1_rooted_covers": 0,
+    "km1_covers_dedup": 0,
+    "reducible_variant": "decomposition",
+    "km1_extension_rows": 0,
+    "extensions_per_cover": 284,
+    "level2_survivor_rows_ir": 2,
+    "level2_survivor_rows_ext": 0
+   },
+   "his_jobs": 963,
+   "his_sum_rows": 6,
+   "his_sum_nodes": 10274196928629,
+   "his_sum_survivors": 2,
+   "his_km1_roots_files": 35,
+   "his_parse_problems": [],
+   "matched_jobs": 963,
+   "mismatch_jobs": 0,
+   "first_diffs": [],
+   "jobs_only_in_ours": [],
+   "jobs_only_in_his": [],
+   "his_jobs_equal_joblist": true,
+   "km1_compare_ours_vs_his": {
+    "roots": [
+     35,
+     35,
+     35
+    ],
+    "covers": [
+     0,
+     0
+    ]
+   },
+   "compare": "PASS"
+  },
+  {
+   "p": 599,
+   "side": "K11",
+   "our_file": "mb/PT005/hesper/2026-12-22T2050-note148-irs-p599a-done-p577a-started/k11-p599a/ir.jsonl",
+   "our_sha256": "73ce15618d167723a928a82e973735ef16aa574c01ad1aa3f155b8cdcca15558",
+   "chair_listed_sha256": "73ce15618d167723a928a82e973735ef16aa574c01ad1aa3f155b8cdcca15558",
+   "our_sha_matches_chair_list": true,
+   "our_parse_problems": [],
+   "our_jobs": 1104,
+   "our_sum_rows": 5,
+   "our_sum_nodes": 14958763505180,
+   "our_sum_casc_rows": 5,
+   "our_sum_casc_survivors": 1,
+   "our_sum_n_survivor_lines": 1,
+   "our_rows_ne_casc_rows": 0,
+   "joblist_jobs": 1104,
+   "joblist_duplicates": 0,
+   "our_jobs_not_in_joblist": [],
+   "joblist_jobs_missing_from_ours": [],
+   "our_km1": {
+    "roots": 37,
+    "covers": 0,
+    "ext_rows": 0,
+    "ext_survivors": 0
+   },
+   "our_done_flag": "2026-12-22 16:45:59 +08",
+   "archive": "arch/evidence15_599_s0.tgz",
+   "zenodo_manifest_sha256": "b9512e674b2ddcb55ef972c9771b4f67f52e147f8140024b43473eadf6b98890",
+   "archive_sha256": "b9512e674b2ddcb55ef972c9771b4f67f52e147f8140024b43473eadf6b98890",
+   "archive_matches_zenodo_manifest": true,
+   "his_manifest": {
+    "entries": 4495,
+    "checked": 4492,
+    "hash_bad": 0,
+    "missing_members": 0,
+    "external_binaries": {
+     "bgk15": {
+      "manifest": "497576c02da1b2afb893b38b4535258d9143791bf1ee7e3706d0e89846c52bd7",
+      "sources_list": "497576c02da1b2afb893b38b4535258d9143791bf1ee7e3706d0e89846c52bd7",
+      "agree": true
+     },
+     "cascade_k15": {
+      "manifest": "efce24338c8221692b05ffc04f517d95f73dc9312cf39644beb00429b8cf55da",
+      "sources_list": "efce24338c8221692b05ffc04f517d95f73dc9312cf39644beb00429b8cf55da",
+      "agree": true
+     },
+     "tight_lift_16": {
+      "manifest": "402f0a4bc758b8aa7efb9b71d0720279baf2ab3866d3460eb83bead3665e9e07",
+      "sources_list": "402f0a4bc758b8aa7efb9b71d0720279baf2ab3866d3460eb83bead3665e9e07",
+      "agree": true
+     }
+    },
+    "members_not_in_manifest": [
+     "GATE_CLOSED",
+     "MANIFEST_SHA256_nokill.json",
+     "SUMMARY.json",
+     "SUMMARY_nokill.json",
+     "gate_599_shard0of1.log"
+    ]
+   },
+   "his_summary_status": "GATE_CLOSED",
+   "his_summary_p": 599,
+   "his_gate_closed_file": true,
+   "his_summary_base_family": {
+    "irredundant_jobs": 1104,
+    "irredundant_rows": 5,
+    "irredundant_nodes": 14958763505180,
+    "km1_jobs": 37,
+    "km1_rooted_covers": 0,
+    "km1_covers_dedup": 0,
+    "reducible_variant": "decomposition",
+    "km1_extension_rows": 0,
+    "extensions_per_cover": 299,
+    "level2_survivor_rows_ir": 1,
+    "level2_survivor_rows_ext": 0
+   },
+   "his_jobs": 1104,
+   "his_sum_rows": 5,
+   "his_sum_nodes": 14958763505180,
+   "his_sum_survivors": 1,
+   "his_km1_roots_files": 37,
+   "his_parse_problems": [],
+   "matched_jobs": 1104,
+   "mismatch_jobs": 0,
+   "first_diffs": [],
+   "jobs_only_in_ours": [],
+   "jobs_only_in_his": [],
+   "his_jobs_equal_joblist": true,
+   "km1_compare_ours_vs_his": {
+    "roots": [
+     37,
+     37,
+     37
+    ],
+    "covers": [
+     0,
+     0
+    ]
+   },
+   "compare": "PASS"
+  }
+ ]
+}
