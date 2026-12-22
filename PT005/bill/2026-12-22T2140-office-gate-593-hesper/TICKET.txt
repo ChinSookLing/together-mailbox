@@ -1,0 +1,7 @@
+# Office door p593 (chair notes 148/149). Hesper gate 3: tree SHA256SUMS = PIN, Puck flat record names PIN + tree_prefix, PASS FOR INSTALL, FROM: Puck.
+tree_commit 9b0d1230fdef77152b4ce29d3bb41bb96ac81d1c
+tree_prefix PT005/bill/2026-12-22T2140-office-gate-593-hesper/repo
+read_record_commit 4f80edc4699f6a76ce0144f9a56b6bec90d76b6d
+read_record_path PT005/puck/2026-12-22T2225-to-Hesper-office-gate-593-PASS-FOR-INSTALL.md
+read_record_sha256 c1c3659c6d6c0ddb4714de6816ab671be7dcd462db553de62ac7315f19974bc3
+new_pin b650abc7c285e1a043ef3cd9442c3b57e75338ee45bd2b0d72984ad21be31c82
