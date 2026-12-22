@@ -25,10 +25,11 @@ Updated: 2026-11-06 23:10 +0800 (L31 p=487 and L32 p=491 added as REPRODUCED: K1
 Updated: 2026-11-11 06:40 +0800 (L33 p=499 REPRODUCED: K11 + office runs, job by job, and also equal to Allikvere's published evidence; L34 p=503 and L35 p=509 added as REPRODUCED-EXT: K11 run equal job by job to Allikvere's published evidence15 package; L20–L32 annotated as also equal to that evidence. Decided by chair under Amendment 1 (e6009d8), notes 133–134; checks: chair compare (note 133, allik-verify/) and Puck own compares (3b8809d5 four-eyes 16/16 0 differ; 2482ca6e office × K11 p499 0/762). Gate totals: closed 125.07; provisional 0; together 125.07 of 481.07).
 Updated: 2026-11-14 20:25 +0800 (L34 p=503 REPRODUCED-EXT -> REPRODUCED: office second run equal job by job to K11 p503a and to Allikvere evidence15_503; decided by chair under Amendment 1 (e6009d8), note 136; checks: Hesper own compare 0/751 (836e6274) and chair compare 0/751 vs K11 and vs evidence. Gate totals unchanged: closed 125.07; provisional 0; together 125.07 of 481.07).
 Updated: 2026-11-17 10:45 +0800 (L35 p=509 REPRODUCED-EXT -> REPRODUCED: office second run equal job by job to K11 p509a; decided by chair under Amendment 1 (e6009d8), note 137; four-eyes: Hesper own compare 0/751 (148e7299) and Puck own compare 0/751 (36e243dd). Gate totals unchanged: closed 125.07; provisional 0; together 125.07 of 481.07).
+Updated: 2026-12-22 21:35 +0800 (L36 p=521 and L37 p=523 added as REPRODUCED: office run equal job by job to K11 and to Allikvere evidence15; L38–L43 p=541, 547, 557, 563, 587 (K11) and 571 (office) added as REPRODUCED-EXT: one full run equal job by job to evidence15. Decided by chair under Amendment 1 (e6009d8), notes 148–149; checks: chair compares (allik-verify/, notes 135, 148, 149), Hesper own compares office × K11 0/776, 0/770 (88d43f58, 03e3f505), Puck own script vs evidence 6 primes 5,617 jobs 0 differ (relayed 2026-12-22 21:20). Gate totals: closed 175.56; provisional 0; together 175.56 of 481.07).
 Vocabulary: PROVED-LEAN · REPRODUCED · REPRODUCED-EXT · CHAIR-CHECKED · HAND-CHECKED · REFUTED · SUPPORTED-MODEL · EXPLORATORY · OFFICE-RUN, CHAIR-SPOT-CHECKED.
   HAND-CHECKED = checked by hand by at least two readers who are not its author; no machine proof, no independent
   computation. SUPPORTED-MODEL = an empirical model whose predictions were stated before the test and then met;
-  not a theorem. REPRODUCED-EXT = one full run on our machine (K11) equal job by job (job set, rows, nodes, survivors, km1)
+  not a theorem. REPRODUCED-EXT = one full run on one of our machines (K11 or the office PC) equal job by job (job set, rows, nodes, survivors, km1)
   to the original author's published per-job evidence, whose archive hash equals the author's pinned hash (note 133);
   same engine as the author's, so a reproduction, not an independent reimplementation. OFFICE-RUN, CHAIR-SPOT-CHECKED = one full run on Tuzi's office PC; the chair regenerated the job list and
   re-ran sampled jobs with exact agreement; no second full run (provisional). A status applies only to its SCOPE.
@@ -480,3 +481,69 @@ RUNS   = K11 (k11-gate results, checkpoint 42541770750, k11-p509a/ir.jsonl sha25
          Office second run: office-gate collect run 43986022829, ir.jsonl sha256 ae497bd9…, 2026-11-14 20:12:34 → 2026-11-17 06:52:10 +08,
          751 jobs, equal job by job to K11 (Hesper, Puck). The chair did not hold the office file (not in the mailbox).
 Gate totals: closed 125.07 (L2…L14, L20–L35); provisional 0; together 125.07 of 481.07.
+
+## L36 · Prime gate p = 521 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), note 149;
+         four-eyes for the office × K11: Hesper (own compare, 88d43f58, 776/776, 0 diff incl. nodes) and chair (own compare, note 149, 776 = 776, 0 diff).
+SCOPE  = as L20–L22. km1: 32 roots, 0 covers. (a) 776 jobs, 43 rows, 0 alive at level 16; level-2 survivors 2, die before level 16.
+RUNS   = K11 first (k11-p521a, Hesper f43b5b9d, ir.jsonl sha256 54b3983f…) and office second (collect 45130745950, mailbox
+         PT005/hesper/2026-12-22T2050-note148-…/office-p521/ir.jsonl, sha256 4180cb91…); job set = p521-jobs.txt (de41b3c7…).
+ALSO   = both runs equal Allikvere evidence15_521_s0.tgz (e621b189…), job by job (notes 135, 149).
+Gate totals: closed 131.32 (L2…L14, L20–L36); provisional 0; together 131.32 of 481.07.
+
+## L37 · Prime gate p = 523 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), note 149;
+         four-eyes for the office × K11: Hesper (own compare, 03e3f505, 770/770, 0 diff incl. nodes) and chair (own compare, note 149, 770 = 770, 0 diff).
+SCOPE  = as L20–L22. km1: 32 roots, 0 covers. (a) 770 jobs, 24 rows, 0 alive at level 16; one level-2 survivor, dies before level 16.
+RUNS   = K11 first (k11-p523a, Hesper 05c7057d, ir.jsonl sha256 613ab3d0…) and office second (collect 45848793090, mailbox
+         …/office-p523/ir.jsonl, sha256 9270b69f…); job set = p523-jobs.txt (594e00c2…).
+ALSO   = both runs equal Allikvere evidence15_523_s0.tgz (4345c8bd…), job by job (notes 135, 149).
+Gate totals: closed 137.58 (L2…L14, L20–L37); provisional 0; together 137.58 of 481.07.
+
+## L38 · Prime gate p = 541 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED-EXT · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), notes 148–149;
+         four-eyes: chair (cmp_allik.py fedf013b…, note 148) and Puck (own script, relayed 2026-12-22 21:20: 6 primes, 5,617 jobs, 0 differ).
+SCOPE  = as L20–L22. km1 (author's evidence): 33 roots, 0 covers. (a) 862 jobs, 3 rows, 0 alive at level 16 (evidence status GATE_CLOSED).
+RUNS   = K11 (k11-gate results checkpoint 48491845452 (with .done flag), ir.jsonl sha256 4fb45bdf…) equal job by job (job set, rows, nodes, survivors) to Allikvere evidence15_541_s0.tgz
+         (sha256 ce6c8a95…, = his SHA256SUMS.txt); job set = p541-jobs.txt. No second run of ours (division of work, note 148).
+Gate totals: closed 143.87 (L2…L14, L20–L38); provisional 0; together 143.87 of 481.07.
+
+## L39 · Prime gate p = 547 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED-EXT · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), notes 148–149;
+         four-eyes: chair (cmp_allik.py fedf013b…, note 148) and Puck (own script, relayed 2026-12-22 21:20: 6 primes, 5,617 jobs, 0 differ).
+SCOPE  = as L20–L22. km1 (author's evidence): 34 roots, 0 covers. (a) 923 jobs, 60 rows, 0 alive at level 16 (evidence status GATE_CLOSED).
+RUNS   = K11 (k11-gate results checkpoint 48491845452 (with .done flag), ir.jsonl sha256 8d330e33…) equal job by job (job set, rows, nodes, survivors) to Allikvere evidence15_547_s0.tgz
+         (sha256 185787bc…, = his SHA256SUMS.txt); job set = p547-jobs.txt. No second run of ours (division of work, note 148).
+Gate totals: closed 150.18 (L2…L14, L20–L39); provisional 0; together 150.18 of 481.07.
+
+## L40 · Prime gate p = 557 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED-EXT · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), notes 148–149;
+         four-eyes: chair (cmp_allik.py fedf013b…, note 148) and Puck (own script, relayed 2026-12-22 21:20: 6 primes, 5,617 jobs, 0 differ).
+SCOPE  = as L20–L22. km1 (author's evidence): 34 roots, 0 covers. (a) 872 jobs, 17 rows, 0 alive at level 16 (evidence status GATE_CLOSED).
+RUNS   = K11 (k11-gate results checkpoint 48491845452 (with .done flag), ir.jsonl sha256 2e4a44f5…) equal job by job (job set, rows, nodes, survivors) to Allikvere evidence15_557_s0.tgz
+         (sha256 aa0830be…, = his SHA256SUMS.txt); job set = p557-jobs.txt. No second run of ours (division of work, note 148).
+Gate totals: closed 156.50 (L2…L14, L20–L40); provisional 0; together 156.50 of 481.07.
+
+## L41 · Prime gate p = 563 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED-EXT · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), notes 148–149;
+         four-eyes: chair (cmp_allik.py fedf013b…, note 148) and Puck (own script, relayed 2026-12-22 21:20: 6 primes, 5,617 jobs, 0 differ).
+SCOPE  = as L20–L22. km1 (author's evidence): 35 roots, 0 covers. (a) 977 jobs, 32 rows, 0 alive at level 16 (evidence status GATE_CLOSED).
+RUNS   = K11 (k11-gate results checkpoint 48491845452 (with .done flag), ir.jsonl sha256 647be001…) equal job by job (job set, rows, nodes, survivors) to Allikvere evidence15_563_s0.tgz
+         (sha256 bd57d1e4…, = his SHA256SUMS.txt); job set = p563-jobs.txt. No second run of ours (division of work, note 148).
+Gate totals: closed 162.83 (L2…L14, L20–L41); provisional 0; together 162.83 of 481.07.
+
+## L42 · Prime gate p = 587 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED-EXT · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), notes 148–149;
+         four-eyes: chair (cmp_allik.py fedf013b…, note 148) and Puck (own script, relayed 2026-12-22 21:20: 6 primes, 5,617 jobs, 0 differ).
+SCOPE  = as L20–L22. km1 (author's evidence): 36 roots, 0 covers. (a) 999 jobs, 4 rows, 0 alive at level 16 (evidence status GATE_CLOSED).
+RUNS   = K11 (k11-gate results checkpoint 48491845452 (with .done flag), ir.jsonl sha256 4a2c4f52…) equal job by job (job set, rows, nodes, survivors) to Allikvere evidence15_587_s0.tgz
+         (sha256 23480250…, = his SHA256SUMS.txt); job set = p587-jobs.txt. No second run of ours (division of work, note 148).
+Gate totals: closed 169.21 (L2…L14, L20–L42); provisional 0; together 169.21 of 481.07.
+
+## L43 · Prime gate p = 571 (K = 15, 16 runners), level 16, part (a) only (γ(p) = 15)
+STATUS = REPRODUCED-EXT · decided by chair 2026-12-22 21:35 +08 under Amendment 1 (e6009d8), notes 148–149;
+         four-eyes: chair (cmp_allik.py fedf013b…, note 148) and Puck (own script, relayed 2026-12-22 21:20: 6 primes, 5,617 jobs, 0 differ).
+SCOPE  = as L20–L22. km1 (author's evidence): 35 roots, 0 covers. (a) 984 jobs, 7 rows, 0 alive at level 16 (evidence status GATE_CLOSED).
+RUNS   = office (office collect 47057718665, mailbox 9ab938f5, ir.jsonl sha256 9e351172…) equal job by job (job set, rows, nodes, survivors) to Allikvere evidence15_571_s0.tgz
+         (sha256 69eb8b83…, = his SHA256SUMS.txt); job set = p571-jobs.txt. No second run of ours (division of work, note 148).
+Gate totals: closed 175.56 (L2…L14, L20–L43); provisional 0; together 175.56 of 481.07.
