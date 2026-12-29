@@ -1,0 +1,9 @@
+15L^2-14L+1>0: True  15U^2-14U+1<0: True  U<1/10: True
+xi ~ 0.07793654034364662  L<xi<U (float TEST): True
+h(1/16)>1/2: True
+numerator identity q-16z(1-z) == 15z^2-14z+1 at sample z: True
+r=4 m=10 w0=83/120 240w0=166 : bound^240 < D^240: True ; C'_r <= 2.748919 < D=2.7500 ; D<=C_r: True
+r=5 m=9 w0=151/240 240w0=151 : bound^240 < D^240: True ; C'_r <= 3.580600 < D=3.5900 ; D<=C_r: True
+r=6 m=8 w0=17/30 240w0=136 : bound^240 < D^240: True ; C'_r <= 4.692999 < D=4.7000 ; D<=C_r: True
+r=7 m=7 w0=121/240 240w0=121 : bound^240 < D^240: True ; C'_r <= 6.193626 < D=6.2000 ; D<=C_r: True
+r=8 m=6 w0=53/120 240w0=106 : bound^240 < D^240: True ; C'_r <= 8.237834 < D=8.2400 ; D<=C_r: True

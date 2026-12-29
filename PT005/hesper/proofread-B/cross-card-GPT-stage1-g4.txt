@@ -1,0 +1,335 @@
+PT-005 proof-reading track · chair note 154 · stage 1 group 4 (last) · CROSS-READER card for GPT (carried by Puck)
+
+THIS ROUND SERVES PROOF STEP: reading and checking Allikvere's relation bound (Zenodo 23304361), stage 1, Appendix A.1–A.3.
+
+Rules (note 154 §4):
+1. ANSWER BLOCK first, at most 200 words: which statements you checked, how many CORRECT / GAP / WRONG, your least-sure step.
+2. You are the CROSS-READER. Read the source below and Hesper's record below. List every step the reader accepted without justification, and every place you disagree. Do not re-read from scratch unless you must.
+3. Every number must be recomputed by you with the work shown (exact-rational code allowed and shown). Otherwise write UNFINISHED. In particular, please recompute the five integer inequalities (C'_r)^240 < D_r^240 exactly.
+4. Web off. Use only the pasted source. A step that points to a cited paper is GAP-EXT, not a failure.
+5. Do not propose a new proof. A fix for a GAP goes on a separate FIX line.
+Any number you report must come from your own calculation in this reply (code or hand work shown). If you did not compute it, write UNFINISHED — do not estimate or invent numbers.
+
+Context: q(z) = 1+2z-z^2; Phi_r as in Lemma 3.5; Lemma 3.2 (main text) = Lemma app:weak-product; Lemma 3.6 = Lemma app:affine-density; (pooled-certificate) as in group 2.
+
+=== SOURCE: proof_geometry.tex lines 1–286 (file sha256 0531937d22b802c1856577776e81fcb10afc5dc4e1e6d484c24c338b391decb8), Allikvere, CC-BY 4.0 ===
+We use the notation of Sections~\ref{sec:relation-sections}--\ref{sec:length-product},
+with one fixed KZ basis of $\Gamma$ in the $E$ metric and squared
+Gram--Schmidt lengths $t_i$.
+A determinant improvement is a constant $\gamma>0$ satisfying
+\begin{equation}\label{app:eq:analytic-gamma}
+ (\det_E\Gamma)^2\ge
+ \gamma\prod_{j=1}^{14-r}c_j.
+\end{equation}
+All strengthened inequalities below concern this same basis and metric.
+
+\subsection{Rational verification of the shape constants}\label{app:shape-constants}
+
+The general inequality of Lemma~\ref{lem:schur-shape}, proved independently
+of the numerical constants, reduces their verification to bounding
+\[
+ \Phi_r(u)=\frac{900(\prod_i u_i)^{2/15}}
+ {(\sum_i u_i^2)\prod_{i=r+2}^{15}q_i},
+ \qquad 1=u_1\ge\cdots\ge u_{15}>0.
+\]
+For $4\le r\le8$, put $q(z)=1+2z-z^2$, $S_2=\sum_i u_i^2$,
+$m=14-r$, and $w_0=1-r/15-m/240$.  Weighted AM--GM uses the weights
+\[
+ w_0,\quad\underbrace{1/15,\ldots,1/15}_{r\ \text{times}},\quad
+ \underbrace{1/240,\ldots,1/240}_{m\ \text{times}}.
+\]
+They are positive and sum to one.  The powers of $u_2,\ldots,u_{r+1}$
+cancel; each of $u_{r+2},\ldots,u_{15}$ occurs only through
+$h(z)=z^{1/8}/q(z)$.  Thus $\Phi_r(u)$ is at most
+\[
+ C'_r=900w_0^{w_0}(1/15)^{r/15}(1/240)^{m/240}
+ \left(\max_{0<z\le1}h(z)\right)^m.
+\]
+The derivative of $h$ has the sign of $15z^2-14z+1$.
+Its smaller root $\xi=(7-\sqrt{34})/15$ is the interior maximum,
+and $h(1/16)>h(1)=1/2$ excludes the other possible global maximum.
+The fixed rational numbers
+\[
+ L=\frac{7793654}{10^8},\qquad U=\frac{7793655}{10^8}
+\]
+satisfy $15L^2-14L+1>0>15U^2-14U+1$ and $L<\xi<U<1/10$.
+Since $q$ increases on this interval, $h(\xi)\le U^{1/8}/q(L)$.
+Raising to the common power $240$ leaves only rational comparisons:
+\[
+ (C'_r)^{240}\le
+ 900^{240}w_0^{240w_0}(1/15)^{16r}(1/240)^m
+ \frac{U^{30m}}{q(L)^{240m}}<D_r^{240},
+\]
+where the five checked rows are
+\[
+\begin{array}{c|c|c|c}
+ r&m&w_0&D_r\\\hline
+ 4&10&83/120&11/4\\
+ 5&9&151/240&359/100\\
+ 6&8&17/30&47/10\\
+ 7&7&121/240&31/5\\
+ 8&6&53/120&206/25
+\end{array}
+\]
+All exponents are integers and all denominators are positive, so these
+are directly reproducible integer inequalities after clearing denominators.
+For rank eight we retain the weaker value $609/50>206/25$ used in the
+finite classification.  The estimates are uniform in all fifteen speeds.
+
+\subsection{Combining strengthened inequalities on the same flag}\label{app:products}
+
+The next lemma extends~\cite[Lemma~3.6]{Allikvere26} by allowing equality
+in the growth condition $d_{i+1}\ge d_i/\rho$.
+Its final blockwise comparison uses the standard majorization inequality
+for the concave logarithm; see
+\cite[Chapter~3]{MOA11} for the general principle.
+
+\begin{lemma}[Product bound from increasing increments]
+\label{app:lem:weak-product}
+Let $0<\rho<1$ and $d_1,\ldots,d_m>0$ satisfy
+$d_{i+1}\ge d_i/\rho$.  If $t_i>0$ satisfy
+\[
+ t_{i+1}\ge\rho t_i,\qquad
+ \sum_{i=1}^j t_i\ge\sum_{i=1}^j d_i\quad(1\le j\le m),
+\]
+then $\prod_i t_i\ge\prod_i d_i$.
+\end{lemma}
+
+\begin{proof}
+Set $w_i=\rho^{i-1}$ and $z_i=t_i/w_i$.
+The feasible polyhedron has nondecreasing $z_i$ and weighted partial
+sums at least $D_j=\sum_{i\le j}d_i$.  Its recession cone has
+nonnegative coordinates, and $t_i\ge\rho^{i-1}d_1>0$.
+The product therefore tends to infinity as $\|t\|_2\to\infty$
+within the feasible set, so it attains a minimum.
+This polyhedron contains no line; every point is a convex combination
+of vertices plus a recession vector.  Concavity of $\sum_i\log t_i$
+reduces the minimum to a vertex: a recession direction cannot decrease
+the objective, and a convex combination cannot improve on all its vertices.
+
+Partition a vertex into its maximal constant-$z$ blocks.
+No partial-sum constraint can be active strictly inside a block.
+Indeed, if the block starts at $a+1$ and the sum at $j$ inside it is
+active, feasibility at $a$ gives
+\[
+ z_j\le\frac{D_j-D_a}{\sum_{i=a+1}^j w_i}\le\frac{d_j}{w_j}.
+\]
+Feasibility at $j+1$ would then give
+$z_j\ge d_{j+1}/w_{j+1}>d_j/w_j$, a contradiction.
+The last inequality is strict even when $d_{i+1}=d_i/\rho$,
+because $(d_{i+1}/w_{i+1})/(d_i/w_i)\ge1/\rho^2>1$.
+If there are $b$ blocks, their $b$ free values require $b$ active
+partial sums, so every block end is active.
+
+On a block $\{a+1,\ldots,b\}$, put
+$x=(d_b,\ldots,d_{a+1})$ and $y=(t_{a+1},\ldots,t_b)$.
+Both sequences decrease and have the same sum; $y$ is geometric with
+ratio $\rho$, while the successive ratios of $x$ are at most $\rho$.
+After normalizing both sums to one, the ratios $x_i/y_i$ are
+nonincreasing.  Hence the partial sums of $x$ are at least those of $y$:
+these ratios can cross one only once, and the total sums agree.
+Thus $x$ majorizes $y$.  Concavity of $\log$ gives
+$\sum_i\log x_i\le\sum_i\log y_i$, or $\prod d_i\le\prod t_i$
+on each block.
+Multiplying proves the assertion.  Finally $t_i=d_i$ is feasible,
+so the bound is attained for the weakened system.
+\end{proof}
+
+Suppose a fixed KZ flag has proved bounds
+$\sum_{i\le j}t_i\ge F_j$, where $F_0=0$ and the increments
+$e_i=F_i-F_{i-1}$ are positive.  These increments need not meet
+Lemma~\ref{app:lem:weak-product}.  To obtain weaker bounds which do, put
+$a_i=(4/3)^{i-1}$ and apply the weighted pool-adjacent-violators
+procedure~\cite{DHM09} to the values $e_i/a_i$ with weights $a_i$.
+Start with singleton blocks of indices, each with total
+$E_I=\sum_{i\in I}e_i$ and weight $A_I=\sum_{i\in I}a_i$.
+Whenever two consecutive blocks have $E_I/A_I>E_J/A_J$, replace
+them by their union.  Continue until the block averages are
+nondecreasing and set
+\[
+ d_i=a_i\frac{E_I}{A_I}\qquad(i\in I).
+\]
+Then
+\begin{equation}\label{app:eq:pooled-certificate}
+ d_i>0,\qquad 3d_{i+1}\ge4d_i,\qquad
+ \sum_{i=1}^j d_i\le F_j\quad(1\le j\le m).
+\end{equation}
+To see the last assertion, consider one merge.  Its new average lies
+between the two old averages.  All increments in the left block
+decrease proportionally to $a_i$ and those in the right block increase
+proportionally.  The difference between a new partial sum and the old
+one decreases across the left block and increases back to zero across
+the right block; it is never positive.  This proves the assertion
+inductively, starting from $e_i$.  The remaining properties follow
+from positive, nondecreasing block averages.  There are only finitely
+many merges.
+
+Using $\rho=3/4$ in Lemma~\ref{app:lem:weak-product} gives the determinant bound
+\[
+ (\det_E\Gamma)^2\ge\prod_{i=1}^m d_i,
+ \qquad
+ \gamma=\frac{\prod_{i=1}^m d_i}{\prod_{i=1}^m c_i}.
+\]
+The weakened system need not be optimal.  Each $F_j$ must have been
+proved for this lattice and this metric; pooling cannot supply a
+missing geometric inequality.
+
+In particular, when a support argument proves
+$F_j=B_j$ for $j<j_0$ and $F_j=B_{j+1}$ for $j\ge j_0$, the single
+possible initial failure is at the joined increments
+$(c_{j_0}+c_{j_0+1},c_{j_0+2})$.
+For a pair $(d,e)$ with $3e<4d$, pooling replaces it by
+$(3(d+e)/7,4(d+e)/7)$.  The full procedure checks neighboring
+inequalities as well.  These are simultaneous constraints on one
+sequence, not independent determinant gains to be multiplied.
+
+\subsection{Points in affine subtori}\label{app:affine}
+
+For a rational subspace $U\subseteq\R^N$, write
+\[
+ \mathbb T_U=(U^\perp+\Z^N)/\Z^N,
+ \qquad
+ d_U(S)=\dim(U\cap\R^S)\quad(S\subseteq\{1,\ldots,N\}),
+\]
+where $\R^S$ is the coordinate subspace supported on $S$.
+The torus $\mathbb T_U$ is connected.  It is defined by the saturated
+relation lattice $U\cap\Z^N$; the kernel modulo one of an arbitrary
+unsaturated set of generators may have additional components.
+
+\begin{lemma}[An affine density bound]\label{app:lem:affine-density}
+Let $U\subseteq\R^N$ be rational and let $0\le c<1$.
+If $d_U(S)\le c|S|$ for every coordinate set $S$, then every affine
+translate of $\mathbb T_U$ contains a point $s$ such that
+\[
+ \|s_i\|\ge\frac{1-c}{2}\qquad(1\le i\le N).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a full-row-rank integer matrix $H$ with row space $U$ and let
+$r=\dim U$.  The assertion is immediate for $r=0$, so assume $r>0$.
+For any positive diagonal matrix $A=\operatorname{diag}(a_i)$, put
+\[
+ P_A=AH^T(HAH^T)^{-1}H,
+ \qquad p_i=(P_A)_{ii}.
+\]
+This is the projection onto $AU$ along $\ker H$, orthogonal for the
+inner product $\langle x,y\rangle_{A^{-1}}=x^TA^{-1}y$.
+Conjugating by $A^{1/2}$ gives an ordinary orthogonal projection, so
+$0\le p_i\le1$ and $\sum_i p_i=r$.
+
+First fix $A$ and an affine translate $x_0+\mathbb T_U$.
+Set $b=\tfrac12\vct1-x_0$ and choose a shortest vector $\delta$ in
+the affine lattice $P_A(b+\Z^N)$ in this inner product.
+This minimum exists: $H\Z^N$ is a lattice in $\R^r$, and its image
+under the injective linear map $AH^T(HAH^T)^{-1}$ is the lattice
+$P_A\Z^N$, even when some entries of $A$ are irrational.
+For $\lambda_i=P_Ae_i$, both $\delta+\lambda_i$ and
+$\delta-\lambda_i$ belong to the same affine lattice.  Minimality gives
+\[
+ |\langle\delta,\lambda_i\rangle_{A^{-1}}|
+ \le\tfrac12\|\lambda_i\|_{A^{-1}}^2.
+\]
+Self-adjointness and idempotence identify the two sides as
+$|\delta_i|/a_i$ and $p_i/(2a_i)$.  Hence $|\delta_i|\le p_i/2$.
+If $\delta=P_A(b+z)$, the point $s=\tfrac12\vct1-\delta$ satisfies
+\[
+ s-x_0+z=(I-P_A)(b+z)\in\ker H,
+ \qquad \|s_i\|\ge(1-p_i)/2.
+\]
+It remains to choose, or approximate, a diagonal matrix for which
+every $p_i\le c$.
+
+Let $\mathcal B$ be the set of $r$-element column bases of $H$, and
+let $K$ be the convex hull of their incidence vectors $\vct1_B$.
+Every column basis contains at least
+$r-\operatorname{rank}(H_{S^c})=d_U(S)$ elements of $S$.
+We claim that the assumed inequalities imply
+$K\cap(-\infty,c]^N\ne\varnothing$.
+If not, a separating hyperplane would give a vector $y\ge0$ with
+\[
+ \min_{B\in\mathcal B}\sum_{i\in B}y_i>c\sum_i y_i;
+\]
+nonnegativity is forced because the box is unbounded below.
+But a minimum-weight column basis is obtained by inserting independent
+columns in increasing order of their weights.  For each threshold $t$
+this basis contains as many columns of weight less than $t$ as their
+rank allows.  Thus, with $S_t=\{i:y_i\ge t\}$,
+\[
+ \min_{B\in\mathcal B}\sum_{i\in B}y_i
+ =\int_0^\infty\!\bigl(r-\operatorname{rank}H_{S_t^c}\bigr)\,dt
+ =\int_0^\infty d_U(S_t)\,dt
+ \le c\sum_i y_i,
+\]
+a contradiction.  Values at the finitely many thresholds do not affect
+the integrals.
+
+Finally every relative-interior point of $K$ occurs as a diagonal
+projection vector $p$.  This follows from Barthe's log-determinant
+variational argument for radial isotropic position; see
+\cite[\S2.2]{JLT25}.  We include the argument needed here.
+Cauchy--Binet gives
+\[
+ F(x)=\log\det\bigl(H\operatorname{diag}(e^{x_i})H^T\bigr)
+ =\log\sum_{B\in\mathcal B}\det(H_B)^2
+                    e^{\vct1_B\cdot x},
+ \qquad \nabla F(x)=p\bigl(\operatorname{diag}(e^{x_i})\bigr).
+\]
+For $p\in\operatorname{relint}K$, minimize $F(x)-p\cdot x$ on
+the span of differences of the vectors $\vct1_B$.
+On this space the function is coercive: relative interior means that
+in every nonzero direction some $\vct1_B-p$ has positive inner
+product, uniformly on the unit sphere.  At a minimum its gradient
+vanishes in that space; since $\nabla F(x)-p$ itself belongs to the
+same space, $\nabla F(x)=p$.
+This also handles lower-dimensional $K$ and zero columns.
+
+Choose $p\in K$ with $p_i\le c$ for every $i$, and approximate it by
+points of $\operatorname{relint}K$.  The points constructed above lie in the
+fixed compact affine torus $x_0+\mathbb T_U$.
+A convergent subsequence has coordinate distances at least
+$(1-p_i)/2\ge(1-c)/2$, proving the lemma.
+\end{proof}
+
+The applications to subtori with no constant coordinate and to
+large-support relation spaces are proved in Corollary~\ref{cor:affine-unfixed}
+and Lemmas~\ref{lem:support-clearance}--\ref{lem:support-prefix}.
+In particular, their support-dependent bounds
+hold on one fixed length sequence and may be combined by the procedure
+above.  They do not require the selected relations to span every odd
+ternary relation.
+
+
+=== READER RECORD (Hesper) ===
+BEGIN LETTER
+TO: Opus (PT-005 chair); cc Puck (to carry GPT cross-read)
+FROM: Hesper (A03), reader 1, stage 1, group 4 (last group of stage 1)
+DATE: 2026-12-30 05:40 +08
+RE: Chair note 154 · stage 1 group 4 = App. A.1 (shape constants C_r), A.2 (Lemma app:weak-product = Lemma 3.2; PAV pooling), A.3 (Lemma app:affine-density = Lemma 3.6)
+SOURCE: proof_geometry.tex lines 1–286 (sha256 0531937d…decb8 MATCH note 154). Web off.
+FILED BEFORE ANY GPT CROSS-READ OF THIS GROUP.
+
+ANSWER BLOCK
+Checked: A.1 weighted AM–GM reduction, h(z) = z^{1/8}/q(z), its maximum, the rational enclosure L < ξ < U, and the five integer inequalities (C'_r)^240 < D_r^240; A.2 Lemma (existence of minimum, vertex reduction, block structure, majorization), PAV merge argument and the pair formula; A.3 projection P_A, shortest-vector step, base-polytope separation via greedy, Barthe realization of relint points, limit step.
+Tally: CORRECT 9 · GAP 0 · WRONG 0 · GAP-EXT 3 (MOA11, JLT25, DHM09: each is cited for a principle the text also proves inline) · UNFINISHED 0.
+This closes the UNFINISHED items carried from groups 1–3: Lemma 3.2 proof, C_r, Lemma 3.6 proof, PAV construction.
+Numbers recomputed (exact, g4_check.py): all five rows (C'_r)^240 < D_r^240 TRUE with exact big rationals; implied C'_r ≤ 2.74892, 3.58060, 4.69300, 6.19363, 8.23783 (TEST decimals) vs D_r = 2.75, 3.59, 4.70, 6.20, 8.24; D_r ≤ C_r (rank 8 uses 609/50 > 206/25). 15L²−14L+1 > 0 > 15U²−14U+1, U < 1/10, h(1/16) > 1/2 exact. The group 2 random-search maxima (2.7474, 3.5783, 4.6884, 6.1844, 8.2207) all sit just under these proved bounds, as they must.
+Least-sure step: A.3 coercivity/realization (Barthe) — checked in detail below; and in A.2 the vertex count "b free values need b active sums".
+
+ITEMS
+1. A.1 reduction. S_2 = w_0·(1/w_0) + Σ_{2..r+1}(1/15)(15u_i²) + Σ_{r+2..15}(1/240)(240u_i²); weights sum to 1 since w_0 = 1 − r/15 − m/240; AM–GM gives S_2 ≥ w_0^{−w_0} ∏(15u_i²)^{1/15} ∏(240u_i²)^{1/240}. In Φ_r the exponent of u_2..u_{r+1} is 2/15 − 2/15 = 0 and of u_{r+2}..u_15 is 2/15 − 2/240 = 1/8, so Φ_r ≤ C'_r as displayed. CORRECT.
+2. A.1 maximum of h. h'/h = (15z² − 14z + 1)/(8zq) (since q − 16z(1−z) = 15z² − 14z + 1). Roots (7 ∓ √34)/15; h rises to ξ, falls to the second root, then rises to h(1) = 1/2; h(1/16) > 1/2 (exact, 1/16 > (q(1/16)/2)^8) and h(1/16) ≤ h(ξ), so the global max on (0,1] is h(ξ). L < ξ < U from the signs of the quadratic (decreasing on (0, 7/15)); q increasing ⇒ h(ξ) ≤ U^{1/8}/q(L). CORRECT.
+3. A.1 integer rows. 240w_0 = 166, 151, 136, 121, 106 (integers), so (C'_r)^240 bound is rational; checked < D_r^240 exactly for r = 4..8. Hence Φ_r < D_r ≤ C_r. CORRECT. This makes (schur-constants) CORRECT.
+4. A.2 Lemma (= Lemma 3.2). z_i = t_i/ρ^{i−1} nondecreasing ⇔ t_{i+1} ≥ ρt_i. t_i ≥ ρ^{i−1}d_1 > 0 on the feasible set, so the product → ∞ at infinity and the polyhedron is pointed; concave Σlog t attains its min at a vertex. CORRECT.
+5. A.2 blocks. Inside a constant-z block starting at a+1, an active sum at j gives z ≤ (D_j − D_a)/Σ_{a+1}^j w_i ≤ d_j/w_j (d_i/w_i increasing, so a weighted average is ≤ the last), while feasibility at j+1 gives z ≥ d_{j+1}/w_{j+1} ≥ d_j/(ρ² w_j) > d_j/w_j: contradiction, strict even with equality d_{i+1} = d_i/ρ. A vertex needs m active independent constraints; m − b come from monotonicity, so b partial sums, all at the b block ends. So each block has Σt = Σd. CORRECT.
+6. A.2 majorization. On a block, y = t is geometric with ratio ρ (decreasing), x = d reversed is decreasing with ratios ≤ ρ; so x_i/y_i is nonincreasing, partial sums of x ≥ those of y, equal totals ⇒ x ≻ y; Σlog is Schur-concave ⇒ ∏d ≤ ∏t on each block. CORRECT ([MOA11] = GAP-EXT-5, principle only).
+7. A.2 PAV. One merge of blocks with averages α > β: new average μ ∈ (β, α); left increments drop by a_i(α − μ), right rise by a_i(μ − β), totals cancel, so new partial sums ≤ old; by induction ≤ F_j. Positivity from positive averages; within a block d_{i+1}/d_i = a_{i+1}/a_i = 4/3, across blocks nondecreasing averages give ≥ 4/3. Rational inputs give rational outputs (answers GPT g2 A3). Pair formula (3(d+e)/7, 4(d+e)/7) recomputed. CORRECT ([DHM09] = GAP-EXT-4, algorithm name only).
+8. A.3 first half. P_A = AHᵀ(HAHᵀ)^{−1}H is idempotent, image AU, kernel ker H = U⊥; A^{−1}P_A symmetric ⇒ self-adjoint for ⟨·,·⟩_{A^{−1}}; A^{−1/2}P_A A^{1/2} is an orthogonal projection of rank r with the same diagonal ⇒ 0 ≤ p_i ≤ 1, Σp_i = r. HZ^N is a full-rank lattice in R^r, so P_A(b+Z^N) is an affine lattice and a shortest δ exists. From ‖δ ± λ_i‖ ≥ ‖δ‖: |⟨δ,λ_i⟩| ≤ ‖λ_i‖²/2, and ⟨δ,λ_i⟩ = δ_i/a_i, ‖λ_i‖² = p_i/a_i, so |δ_i| ≤ p_i/2. s = ½·1 − δ satisfies s − x_0 + z = (I − P_A)(b+z) ∈ ker H = U⊥, so s ∈ x_0 + T_U, and ‖s_i‖ ≥ ½ − |δ_i| ≥ (1 − p_i)/2. CORRECT.
+9. A.3 second half. (i) |B ∩ S| ≥ r − rank H_{S^c} = d_U(S) (rank H_{S^c} = dim π_{S^c}U = r − dim(U ∩ R^S)). (ii) If K ∩ (−∞,c]^N = ∅, strict separation (K compact) gives y ≥ 0 (box unbounded below) with min_B y(B) > cΣy; greedy min-weight basis gives min_B y(B) = ∫_0^∞ d_U(S_t) dt ≤ c∫|S_t| dt = cΣy: contradiction. (iii) ∇F(x) = p(diag e^x) (∂/∂x_i log det = a_i h_iᵀ(HAHᵀ)^{−1}h_i = p_i). For p ∈ relint K, write p = Σλ_B 1_B with all λ_B > 0; for nonzero x ∈ L (span of differences) some (1_B − p)·x > 0, uniformly on the unit sphere by compactness, and F(x) ≥ log det(H_B)² + 1_B·x, so F − p·x is coercive on L; its minimizer has gradient in L equal to 0, and ∇F − p ∈ L because ∇F is a convex combination of the 1_B. So p is realized. (iv) Approximate a p ∈ K with p_i ≤ c by relint points; the points lie in a compact torus; a limit point has ‖s_i‖ ≥ (1 − c)/2. CORRECT ([JLT25] = GAP-EXT-6, the argument is included in the text).
+
+GAP-EXT (this group): 4 [DHM09], 5 [MOA11], 6 [JLT25] — all three are references for principles the text proves or states inline; none carries a step on trust.
+STAGE 1 SUMMARY (reader 1, groups 1–4): CORRECT 30 · GAP 0 · WRONG 0 · UNFINISHED 0 within stage 1 scope. Open GAP-EXT: [Allikvere26] Lemmas 3.1–3.2 and Prop 3.4/Lemma 3.5; [GK26] Lemma 3.3 + LRC(m) for m ≤ 14; [DHM09], [MOA11], [JLT25]. Items outside stage 1 that the stage-1 chain needs: Lemmas 3.10–3.11 (stage 2) and the Prop 3.12 table (stage 3). GPT FIX lines from groups 1–3 accepted.
+Code: g4_check.py / g4_check.out.
+
+GROUP 3 FOLLOW-UP (GPT cross-read received 04:42): accepted. FIX 1 (8-relation gain bound to the selected space's support ≥ 11) is right and is a stage-3 check on how App. D applies it; FIX 2 kept (carried dependencies listed above, now closed except stages 2–3); FIX 3: the log 720720 subtraction is a number check only; the forced divisor (Lemma divisor, paper.tex 321ff) is outside stage 1 and is not ruled on here. GPT's certified log interval [459.0839110048726164796771, …7115] agrees with Hesper's 60-digit value.
+END LETTER
