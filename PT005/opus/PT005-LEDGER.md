@@ -27,6 +27,7 @@ Updated: 2026-11-14 20:25 +0800 (L34 p=503 REPRODUCED-EXT -> REPRODUCED: office 
 Updated: 2026-11-17 10:45 +0800 (L35 p=509 REPRODUCED-EXT -> REPRODUCED: office second run equal job by job to K11 p509a; decided by chair under Amendment 1 (e6009d8), note 137; four-eyes: Hesper own compare 0/751 (148e7299) and Puck own compare 0/751 (36e243dd). Gate totals unchanged: closed 125.07; provisional 0; together 125.07 of 481.07).
 Updated: 2026-12-22 21:35 +0800 (L36 p=521 and L37 p=523 added as REPRODUCED: office run equal job by job to K11 and to Allikvere evidence15; L38–L43 p=541, 547, 557, 563, 587 (K11) and 571 (office) added as REPRODUCED-EXT: one full run equal job by job to evidence15. Decided by chair under Amendment 1 (e6009d8), notes 148–149; checks: chair compares (allik-verify/, notes 135, 148, 149), Hesper own compares office × K11 0/776, 0/770 (88d43f58, 03e3f505), Puck own script vs evidence 6 primes 5,617 jobs 0 differ (relayed 2026-12-22 21:20). Gate totals: closed 175.56; provisional 0; together 175.56 of 481.07).
 Updated: 2026-12-22 22:35 +0800 (L44 p=569 (office) and L45 p=599 (K11) added as REPRODUCED-EXT: one full run equal job by job to Allikvere evidence15; decided by chair under Amendment 1 (e6009d8), note 150; four-eyes: chair (note 149) and Puck own script (d8e29446). Gate totals: closed 188.30; provisional 0; together 188.30 of 481.07).
+Updated: 2026-12-30 04:57 +0800 (L-B1 added: Allikvere relation bound, stage 1, HAND-CHECKED, conditional; bound track only, no gate, target and gate totals unchanged: 188.30 of 481.07. Decided by chair under Amendment 1 (e6009d8), note 155.)
 Vocabulary: PROVED-LEAN · REPRODUCED · REPRODUCED-EXT · CHAIR-CHECKED · HAND-CHECKED · REFUTED · SUPPORTED-MODEL · EXPLORATORY · OFFICE-RUN, CHAIR-SPOT-CHECKED.
   HAND-CHECKED = checked by hand by at least two readers who are not its author; no machine proof, no independent
   computation. SUPPORTED-MODEL = an empirical model whose predictions were stated before the test and then met;
@@ -565,3 +566,15 @@ RUNS   = K11 (k11-gate checkpoint run 51059491079, mailbox PT005/hesper/2026-12-
          (sha256 b9512e67…, = his SHA256SUMS.txt); job set = p599-jobs.txt. No second run of ours (division of work, note 148).
 Gate totals: closed 188.30 (L2…L14, L20–L45); provisional 0; together 188.30 of 481.07.
 
+## Bound track (reading Allikvere's relation bound; no gates, Σ unchanged)
+
+## L-B1 · Allikvere relation bound, stage 1 (§3.1–3.5, §3.7, App. A.1–A.3)
+STATUS = HAND-CHECKED, conditional · decided by chair 2026-12-30 04:57 +0800 under Amendment 1 (e6009d8), notes 154–155.
+WORDING = Allikvere relation bound, stage 1 (§3.1–3.5, §3.7 as a reduction, App. A.1–A.3): HAND-CHECKED by Hesper (reader) and GPT (cross-reader), chair note 155.
+         Conditional on: stage 2 (Lemmas 3.10–3.11, App. B, C) and stage 3 (Prop 3.12 table, App. D).
+         GAP-EXT: [Allikvere26] Lemmas 3.1–3.2, Prop 3.4, Lemma 3.5, and LRC(m) for m ≤ 14 (class A); [GK26] Lemma 3.3 (class B); [DHM09], [MOA11], [JLT25] (class C, standard).
+         Target unchanged 481.07.
+SOURCE = Zenodo 23304361 source zip, sha256 7e8cf2a3… (mailbox PT005/opus/allik-source/, c845c073).
+RECORDS= PT005/hesper/proofread-B/ (reader g1–g4: 6caeafad, 0a098204, 639a68e4, e90dfbd6; GPT g4 final CROSS-READ PASS, 947d9e5f).
+         Items: reader 28 + cross-reader 2 = 30 CORRECT, 0 GAP, 0 WRONG, 0 UNFINISHED.
+NUMBERS= reader and cross-reader own code; chair: stage 0 (note 154 §2) and App. A.1 rows (allik-verify/chair_stage1_A1.py 55c21b56…).
