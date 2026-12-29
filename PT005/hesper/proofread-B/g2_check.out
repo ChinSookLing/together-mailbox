@@ -1,0 +1,6 @@
+r=4 K15/tau_r == prod_{j<=10} c_j: True  tau_r = 70499/466560000
+r=5 K15/tau_r == prod_{j<=9} c_j: True  tau_r = 2185469/823011840000
+r=6 K15/tau_r == prod_{j<=8} c_j: True  tau_r = 2185469/80655160320000
+r=7 K15/tau_r == prod_{j<=7} c_j: True  tau_r = 2185469/13066135971840000
+r=8 K15/tau_r == prod_{j<=6} c_j: True  tau_r = 67749539/105835701371904000000
+corollary inequality all k,s: True ; (1-c)/2 with c=k/(k+1) equals 1/(2(k+1)): True
