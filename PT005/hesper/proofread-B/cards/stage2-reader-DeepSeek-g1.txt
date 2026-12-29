@@ -1,0 +1,299 @@
+PT-005 proof-reading track · chair note 154 · STAGE 2 · READER card for DeepSeek (reader 2; carried by Puck)
+
+THIS ROUND SERVES PROOF STEP: reading and checking Allikvere's relation bound (Zenodo 23304361), stage 2: §3.6 (relations among the speeds: Lemma 3.10 signed relation inequality, Lemma 3.11 low odd rank and the outline after it), Appendix B and C (proof_relations.tex), and the rank summary App. rank-summary. Also recompute stage 0 independently.
+
+Rules (note 154 §4):
+1. ANSWER BLOCK first, at most 200 words: which statements you checked, how many CORRECT / GAP / WRONG, and your least-sure step.
+2. For every numbered lemma and displayed inequality in scope: restate it in your own words; mark it CORRECT, GAP (a step not justified, or justified only by "see [x]" or "by computation") or WRONG (with a counterexample or a contradiction).
+3. Every number (a constant, a fraction, a log) must be recomputed by you, with the work shown (exact-rational code is allowed and must be shown). Otherwise write UNFINISHED.
+4. Web off. Use only the pasted source. If a step points to a cited paper or to a computation, mark it GAP-EXT and move on. That is not a failure.
+5. Do not propose a new proof. If you see a fix for a GAP, write it as a separate FIX line.
+Any number you report must come from your own calculation in this reply (code or hand work shown). If you did not compute it, write UNFINISHED — do not estimate or invent numbers.
+
+STAGE 0 to recompute yourself (from the definitions below):
+B_j = j^2/(64(16-j)^2), B_0 = 0, c_j = B_j - B_{j-1} (1<=j<=14), K_15 = prod c_j, tau_r = prod_{j=15-r}^{14} c_j, alpha = (122/125)^2.
+W_4 = 42, W_5 = (359/100)*666, W_6 = (47/10)*(5764801/130), W_7 = (31/5)*(185218112079/62500), W_8 = (609/50)*(442188799299/1220).
+J* = min_r alpha/(W_r tau_r). Bound: prod v <= (61/(1875 sqrt(K_15 J*)))^15. Report J* exactly, the natural log of the bound to 6 decimals, and that minus log(720720).
+Also: delta = 1/(1-cos(pi/8)) - 8; check 5137/1000 < delta < 2569/500 rigorously.
+
+If this is too long for one reply: do main_relations.tex first (Lemmas 3.10, 3.11 and the outline) and stage 0, mark the rest UNFINISHED, and say so in the ANSWER BLOCK.
+
+=== SOURCE 1: main_relations.tex (whole file, sha256 ed9b2a1c196fd7d17db3e8963f9750bd5ac1e4568e6b579581ffa661cce6c7b8), Allikvere, CC-BY 4.0 ===
+\subsection{Relations among the speeds}
+
+A \emph{ternary relation} is a nonzero vector
+$h\in\{-1,0,1\}^{15}$ with $h\cdot v=0$; we identify $h$ and $-h$
+as one relation line and write $s(h)$ for its support size.
+Let $O$ be the real span of
+\emph{all} odd-support ternary relations, and put $r=\dim O$.
+We first obtain a necessary condition that allows many relation
+spaces to be excluded before their geometry is considered.
+Set
+\[
+ \delta=\frac1{1-\cos(\pi/8)}-8,
+ \qquad w_\delta(s)=\frac{\delta+s}{2^{s-1}}.
+\]
+Direct algebra gives $5137/1000<\delta<2569/500$.
+
+The argument uses the Riesz product employed by Bedert
+\cite[Lemma~4.1]{Bedert25}. Here we retain the contributions of both
+odd- and even-support relations to obtain the following inequality.
+
+\begin{lemma}[Signed relation inequality]\label{lem:signed-relations}
+Let $\mathcal T(O)$ be the nonzero ternary vectors in $O$, modulo sign.
+Then
+\begin{equation}\label{eq:analytic-riesz}
+ \sum_{h\in\mathcal T(O)}(-1)^{s(h)+1}w_\delta(s(h))>\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $f(x)=1-\cos(2\pi x)$,
+$P(t)=\prod_i f(v_it)$ and $E(t)=\sum_i\prod_{j\ne i}f(v_jt)$.
+Because $v$ is a counterexample, at every time one factor is smaller
+than $c=1-\cos(\pi/8)$, while all the others are at most two.
+Except at the finitely many zeros of $P$,
+\[
+ E(t)>(1/c+7)P(t)=(15+\delta)P(t).
+\]
+Integrate over one period and expand the Fourier products.
+The zero vector contributes $-\delta$ to $E-(15+\delta)P$;
+each opposite pair of relations of support $s$ contributes
+$(-1)^{s+1}(\delta+s)/2^{s-1}$.
+Their total is strictly positive.  Every odd relation belongs to
+$O$; the omitted relations outside $O$ are even and contribute
+negatively.  Dropping them proves the inequality.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:low-odd-rank}
+The odd relation space of a counterexample has dimension at least four.
+\end{lemma}
+\begin{proof}
+The complete rank-by-rank proof is given in
+Lemma~\ref{app:lem:low-odd-rank}, including the finite domains and
+exact inequalities that exclude ranks two and three.
+\end{proof}
+
+We now outline how the remaining ranks lead to the estimates below.
+For $r\le7$ we take the saturated lattice $T=O\cap\mathbb Z^{15}$
+and retain both its Gram determinant $g$ and its support size $a$.
+Choosing independent odd rows in increasing support bounds their
+Gram determinant by Hadamard's inequality.  Saturation divides it
+by the square of an integer index.  These bounds, together with
+\eqref{eq:analytic-riesz}, reduce the small ranks to finite lists.
+The normal-form reductions, case analysis and references to the
+component proofs are in Appendices~\ref{app:relations} and~\ref{app:classification}.
+
+At rank four, the relation classification gives $g\le225$.
+For the small supports, the integer kernels are classified and
+points in their connected annihilators improve the section bound.
+Where the bound depends on the speed ratios, rational subdivision
+certificates cover the full normalized shape domain.  The determinant
+and radius are estimated in the same metric at one common center;
+this gives the first row of the table below.
+At rank five, the support-specific classifications and stronger partial-sum inequalities
+give $g/\gamma\le666$.  At ranks six and seven, the corresponding
+upper bounds are $5764801/130$ and $185218112079/62500$.
+The scalar shape estimates then convert these bounds on $g/\gamma$
+to the remaining weighted bounds.  Keeping $a$ until the gain is
+applied matters: the largest determinant need not give the worst
+final estimate.
+
+If $r\ge8$, select eight independent odd relations and saturate
+their span.  The parity of full-support rows bounds its Gram determinant,
+and the annihilator and partial-sum estimates give the last row
+of the table.  We do \emph{not} apply
+\eqref{eq:analytic-riesz} to this selected subspace: it may omit
+positive odd terms.  Finally $r\le14$, since every relation
+annihilates the same nonzero vector $v$.  These alternatives
+therefore exhaust all counterexamples.
+
+=== SOURCE 2: proof_relations.tex (whole file, sha256 8f7587288014700ef90937d727080241ab35d66da736dd290cff2a60e53d9302) ===
+\subsection{Odd ternary relations and the low ranks}
+
+For a positive, pairwise-distinct integer counterexample $v$, let $O$
+be the span of all $h\in\{-1,0,1\}^{15}$ with $h\cdot v=0$ and odd support.
+We use $r=\dim O$ for this full space, not a selected subspace.
+Write $s(h)$ for the support size and identify $h$ with $-h$ as one
+relation line, odd or even according to $s(h)$.  The ternary section is
+\[
+ \mathcal T(O)=\bigl((O\cap\{-1,0,1\}^{15})\setminus\{0\}\bigr)/\{\pm1\}.
+\]
+Put
+\[
+ \delta=\frac1{1-\cos(\pi/8)}-8,
+ \qquad w_\delta(s)=\frac{\delta+s}{2^{s-1}}.
+\]
+The bounds $5137/1000<\delta<2569/500$ follow by isolating the root in $(5,6)$ of
+$X^4+16X^3+40X^2-416X-1784$.
+
+The Fourier proof of Lemma~\ref{lem:signed-relations} uses the Riesz product of
+\cite[Lemma~4.1]{Bedert25}, retaining both signs in its constant term.
+
+\begin{lemma}[Signed relation inequality]\label{app:lem:signed-relations}
+By Lemma~\ref{lem:signed-relations}, the complete ternary section of $O$ satisfies
+\begin{equation}\label{app:eq:analytic-riesz}
+ S_O(\delta):=\sum_{\substack{h\in\mathcal T(O)\\s(h)\text{ odd}}}w_\delta(s(h))
+ -\sum_{\substack{h\in\mathcal T(O)\\s(h)\text{ even}}}w_\delta(s(h))>\delta.
+\end{equation}
+\end{lemma}
+
+\begin{lemma}[Greedy support bound]\label{lem:greedy-support}
+Choose independent odd relations greedily by increasing support, and
+write their support sizes as $s_1\le\cdots\le s_r$.  Then
+\[
+ \sum_{\text{odd }h}w_\delta(s(h))
+ \le w_\delta(s_1)+\sum_{j=2}^r2\,3^{j-2}w_\delta(s_j).
+\]
+If $A$ is an integer basis of $O\cap\mathbb Z^{15}$, write
+$g=\det(AA^T)$ for its Gram determinant (the square of its covolume).  Then
+$g\le\prod_{j=1}^r s_j$.
+\end{lemma}
+
+\begin{proof}
+For a rational space $U$ of dimension $j$, its saturated lattice
+$M=U\cap\mathbb Z^{15}$ has an injective reduction map
+$M/2M\longrightarrow(\mathbb Z/2\mathbb Z)^{15}$.  Select $j$ coordinates giving an
+isomorphism $M/2M\longrightarrow\mathbb F_2^j$ by restriction.
+The corresponding minor is odd, so these coordinates also determine
+every vector of $U$ over the rationals.  If $M$ contains a vector of
+odd coordinate sum, coordinate-sum parity is a nonzero linear functional
+on $\mathbb F_2^j$.  If it involves $b$ of the selected coordinates, the
+number of vectors of $\{-1,0,1\}^j$ on which it is odd is
+\[
+ \frac{3^j-(-1)^b3^{j-b}}2\le 2\,3^{j-1}.
+\]
+Thus $U$ contains at most $3^{j-1}$ projective odd ternary lines.
+Every odd line of support smaller than $s_{j+1}$ lies in the span
+of the first $j$ greedy rows.  Summation by parts, using that
+$w_\delta(s)$ decreases with $s$, proves the first inequality.  Finally,
+Hadamard bounds the Gram determinant of the selected rows by $\prod s_j$;
+passing to their saturation divides it by an integer square.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{lemma}[Low-rank exclusions]\label{app:lem:low-odd-rank}
+The odd relation space of a counterexample has dimension at least four.
+\end{lemma}
+
+\begin{proof}
+Rank zero has no positive term in Lemma~\ref{app:lem:signed-relations}.
+At rank one there is at most one odd line, whose weight is at most
+$w_\delta(3)=(\delta+3)/4<\delta$.
+
+For rank two we use a finite complete-section calculation.  Its domain
+is every nonnegative multiplicity vector $(a_c)_{c\in\{-1,0,1\}^2}$
+with $\sum_c a_c=15$, whose present column types span $\mathbb Q^2$.
+There are $489773$ such vectors.  Choose two independent present
+columns.  For each assignment of their values in $\{-1,0,1\}^2$,
+solve for the row coefficients over $\mathbb Q$ and retain the result
+exactly when it is ternary on every present column.  This yields
+the complete section, and not only the integral combinations of the
+two chosen rows.  Reject sections containing a support-one relation.
+For the remaining sections put
+\[
+ I_0=\sum_h\frac{(-1)^{s(h)}}{2^{s(h)}},\qquad
+ I_1=\sum_h\frac{(15-s(h))(-1)^{s(h)}}{2^{s(h)}},
+\]
+including the zero relation and both orientations.  Exact summation
+over the stated finite domain gives $I_0>0$ and $I_1\le18I_0$.
+On the other hand, $S_O(\delta)>\delta$ is exactly
+$I_1>(15+\delta)I_0$, and $15+\delta>20$.  This excludes rank two.
+
+For rank three the greedy bound leaves only the nine support profiles
+in the table below.  A three-row ternary matrix has thirteen nonzero
+column types up to sign.  For each displayed profile we enumerate all
+nonnegative multiplicities of these types with the prescribed three
+row supports and at most fifteen nonzero columns; zero columns fill
+the remainder.  Column sign changes preserve all relation supports.
+Three independent present columns, with their $3^3$ possible ternary
+values, determine the complete rational section by Cramer's rule.
+Reject support-one sections and sum all internal odd and even terms.
+The same displayed affine bound is maximal at both rational endpoints
+of the interval for $\delta$.
+\[
+\begin{array}{c|r|c}
+(s_1,s_2,s_3)&\text{multiplicity vectors}&\max S_O(\delta)\\\hline
+(3,3,3)&354&(5\delta+14)/8\\
+(3,3,5)&545&(9\delta+29)/16\\
+(3,3,7)&561&(33\delta+103)/64\\
+(3,3,9)&561&(37\delta+81)/64\\
+(3,3,11)&554&(513\delta+1547)/1024\\
+(3,3,13)&449&(2049\delta+6157)/4096\\
+(3,3,15)&112&(8193\delta+24591)/16384\\
+(3,5,5)&1353&\delta/2+13/8\\
+(5,5,5)&4378&(7\delta+27)/16
+\end{array}
+\]
+Each bound is strictly smaller than $\delta$ at both endpoints, and hence
+throughout the interval.  This accounts for all $8867$ multiplicity
+vectors in the nine domains and excludes rank three.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{Two elementary determinant observations}
+
+\begin{lemma}[Parity and the saturation index]\label{lem:full-row-index}
+Let $H$ consist of $r$ independent odd ternary rows with union support
+$a$, perpendicular to a positive vector.  Let $g$ be the Gram determinant of the
+saturated row lattice.  Then $a\ge r+1$, and
+\[
+ g\le
+ \begin{cases}
+ (a-1)^r,&a\text{ even},\\
+ a(a-2)^{r-1},&a\text{ odd}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+A positive nonzero vector in the kernel gives $a\ge r+1$.  For even
+$a$ every odd row has squared norm at most $a-1$, so Hadamard suffices.
+For odd $a$, let $t$ rows have full support.  If $t=0$, use $(a-2)^r$.
+Otherwise subtract one full row from each of the other $t-1$ full rows.
+Those rows become even.  Every maximal minor is consequently divisible
+by $2^{t-1}$, as is the saturation index.  Apply Hadamard to the original
+rows to obtain
+\[
+ g\le\frac{a^t(a-2)^{r-t}}{4^{t-1}}.
+\]
+For $t\ge1$ consecutive bounds have ratio $a/[4(a-2)]<1$.
+The largest is the $t=1$ value, which also exceeds the $t=0$ bound.
+\end{proof}
+
+\begin{lemma}[Short odd lines]\label{lem:short-odd-lines}
+Suppose a rational relation space contains no ternary line of support
+one, two, or three.  Any rank-$b$ subspace contains at most $2^{b-1}$
+odd ternary lines of support five or seven.
+\end{lemma}
+
+\begin{proof}
+For its saturated lattice $M$, reduction gives an injection
+$M/2M\longrightarrow(\mathbb Z/2\mathbb Z)^{15}$, and
+exactly $2^{b-1}$ classes are odd if there is any odd line.  Two ternary
+vectors in the same class have identical supports.  Distinct
+projective sign vectors on five or seven coordinates can be oriented
+so that their nonzero half-difference has support at most two or
+three.  This is a forbidden integral ternary relation.  Thus each odd
+class contains at most one of the stated lines.
+\end{proof}
+
+=== SOURCE 3: appendices.tex lines 18–35 (file sha256 ca5edb1aa31db0fa309657b1a6ab41c6862cf0b8e269d56dd04e4549ad9eeadb) ===
+\section{Combining the rank bounds}\label{app:rank-summary}
+
+For the bounds $W_r$ in Proposition~\ref{prop:relation-estimates},
+put $\alpha=(122/125)^2$ and $\tau_r=\prod_{j=15-r}^{14}c_j$.
+Exact substitution gives
+\begin{equation}\label{eq:rank-factors}
+\begin{array}{c|c}
+r&J_r=\alpha/(W_r\tau_r)\\ \hline
+4&1851807744/12337325\\
+5&4355451813888/29029584727\\
+6&3199923781632/18971047711\\
+7&326658886041600000/1053870975711983\\
+8&1205136095095554048000/3575244986833960583
+\end{array}
+\end{equation}
+The minimum is the rank-five value $J_*$ used
+in~\eqref{eq:refined-product}.
+

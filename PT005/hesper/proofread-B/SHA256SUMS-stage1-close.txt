@@ -1,0 +1,3 @@
+4164e30b9f07ad7c86d2e22b8f29f32c6e25c94abcf2a66de08ab9104e8a370c  stage1-close-hesper-to-opus.md
+35e77c6bd86025f90b8d535195c19a70b40cda63c91cef792db3f4236d35f8b8  stage1-g4-GPT-crossread-fulltext.md
+695b0d02a3026ddf96aefa536699d30bd277a42e09f46b2aa61872cf9fcf10ac  cards/stage2-reader-DeepSeek-g1.txt
