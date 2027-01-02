@@ -1,0 +1,3 @@
+km1: {'roots': 37, 'covers': 0, 'gen_secs': 44028.40600000002, 'ext_rows': 0, 'ext_survivors': 0}
+ir jobs 1092 done 0 todo 1092
+{"ir_jobs_done": 1092, "of": 1092, "rows": 1, "casc_rows": 1, "survivors_l2": 1, "rows_alive_at_l16": 0}

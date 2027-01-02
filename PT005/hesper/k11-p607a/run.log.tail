@@ -1,0 +1,11 @@
+2026-12-29 17:59:05 +08 start k11-p607a
+unzip missing: using jobs/kit/unzip-shim.py
+2026-12-29 17:59:09 +08
+no BUDGET
+km1: {'roots': 37, 'covers': 0, 'gen_secs': 44028.40600000002, 'ext_rows': 0, 'ext_survivors': 0}
+ir jobs 1092 done 0 todo 1092
+{"ir_jobs_done": 1092, "of": 1092, "rows": 1, "casc_rows": 1, "survivors_l2": 1, "rows_alive_at_l16": 0}
+2027-01-02 09:20:18 +08
+2027-01-02 09:20:18 +08 kcascade rc=0 ir_lines=1092
+2027-01-02 09:20:18 +08 job count from kcascade: of=1092
+DONE k11-p607a
