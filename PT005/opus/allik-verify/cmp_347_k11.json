@@ -1,0 +1,23 @@
+[
+ {
+  "p": 347,
+  "his_jobs": 333,
+  "his_status": "GATE_CLOSED",
+  "his_bf_jobs": 333,
+  "his_bf_rows": 236384,
+  "his_bf_nodes": 389402178497,
+  "his_sum_rows": 236384,
+  "his_sum_nodes": 389402178497,
+  "his_sum_surv": 10,
+  "his_inner_mismatch": 0,
+  "k11": {
+   "jobs": 333,
+   "sum_rows": 236384,
+   "sum_nodes": 389402178497,
+   "sum_surv": 10,
+   "ndiff": 0,
+   "first_diffs": []
+  },
+  "off": "absent"
+ }
+]
