@@ -1,0 +1,44 @@
+[
+ {
+  "p": 577,
+  "his_jobs": 974,
+  "his_status": "GATE_CLOSED",
+  "his_bf_jobs": 974,
+  "his_bf_rows": 27,
+  "his_bf_nodes": 18595043212694,
+  "his_sum_rows": 27,
+  "his_sum_nodes": 18595043212694,
+  "his_sum_surv": 1,
+  "his_inner_mismatch": 0,
+  "k11": {
+   "jobs": 974,
+   "sum_rows": 27,
+   "sum_nodes": 18595043212694,
+   "sum_surv": 1,
+   "ndiff": 0,
+   "first_diffs": []
+  },
+  "off": "absent"
+ },
+ {
+  "p": 607,
+  "his_jobs": 1092,
+  "his_status": "GATE_CLOSED",
+  "his_bf_jobs": 1092,
+  "his_bf_rows": 1,
+  "his_bf_nodes": 10684953187887,
+  "his_sum_rows": 1,
+  "his_sum_nodes": 10684953187887,
+  "his_sum_surv": 1,
+  "his_inner_mismatch": 0,
+  "k11": {
+   "jobs": 1092,
+   "sum_rows": 1,
+   "sum_nodes": 10684953187887,
+   "sum_surv": 1,
+   "ndiff": 0,
+   "first_diffs": []
+  },
+  "off": "absent"
+ }
+]
